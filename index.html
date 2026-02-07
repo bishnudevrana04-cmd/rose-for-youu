@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Rose Day Surprise 🌹</title>
+
+<style>
+    body {
+        margin: 0;
+        height: 100vh;
+        font-family: 'Segoe UI', sans-serif;
+        background: linear-gradient(135deg, #ff9a9e, #fecfef);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        overflow: hidden;
+    }
+
+    .page {
+        display: none;
+        width: 360px;
+        padding: 40px;
+        text-align: center;
+        background: rgba(255,255,255,0.25);
+        backdrop-filter: blur(12px);
+        border-radius: 25px;
+        box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+        animation: fadeIn 1.2s ease;
+    }
+
+    .page.active {
+        display: block;
+    }
+
+    .rose {
+        font-size: 90px;
+        animation: float 3s ease-in-out infinite;
+    }
+
+    h1 {
+        color: #b30047;
+        margin: 15px 0;
+    }
+
+    p {
+        font-size: 1.2em;
+        color: #4d0026;
+    }
+
+    /* BUTTON CONTAINER */
+    .buttons-wrapper {
+        margin-top: 30px;
+        position: relative;
+        height: 60px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 20px; /* PERFECT 20px SPACE */
+    }
+
+    button {
+        padding: 12px 28px;
+        border: none;
+        border-radius: 30px;
+        font-size: 1em;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    #yesBtn {
+        background: #ff3366;
+        color: white;
+    }
+
+    #yesBtn:hover {
+        transform: scale(1.1);
+        background: #e6004c;
+    }
+
+    #noBtn {
+        background: white;
+        color: #ff3366;
+        position: absolute;
+        left: calc(50% + 70px); /* perfectly aligned with 20px gap */
+    }
+
+    .quote {
+        font-size: 1.3em;
+        color: #660033;
+        line-height: 1.6;
+        margin-top: 20px;
+    }
+
+    @keyframes float {
+        0%,100% { transform: translateY(0); }
+        50% { transform: translateY(-15px); }
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; transform: scale(0.85); }
+        to { opacity: 1; transform: scale(1); }
+    }
+</style>
+</head>
+
+<body>
+
+<!-- PAGE 1 -->
+<div class="page active" id="page1">
+    <div class="rose">🌹</div>
+    <h1>Happy Rose Day</h1>
+    <p>Will you accept my rose? 💖</p>
+
+    <div class="buttons-wrapper">
+        <button id="yesBtn" onclick="goToLove()">Yes</button>
+        <button id="noBtn" onmouseover="moveNo()">No</button>
+    </div>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page" id="page2">
+    <div class="rose">❤️</div>
+    <h1>For You</h1>
+    <div class="quote">
+        “This rose is not just a flower,  
+        it’s my heart, my care,  
+        and all my love — forever yours 🌹❤️”
+    </div>
+</div>
+
+<script>
+    function goToLove() {
+        document.getElementById("page1").classList.remove("active");
+        document.getElementById("page2").classList.add("active");
+    }
+
+    function moveNo() {
+        const btn = document.getElementById("noBtn");
+        const container = document.querySelector(".buttons-wrapper");
+
+        const maxX = container.offsetWidth - btn.offsetWidth;
+        const maxY = container.offsetHeight - btn.offsetHeight;
+
+        btn.style.left = Math.random() * maxX + "px";
+        btn.style.top = Math.random() * maxY + "px";
+    }
+</script>
+
+</body>
+</html>
